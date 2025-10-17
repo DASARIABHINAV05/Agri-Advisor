@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌾 Agri Field Buddy — Web Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌾 Agri-Advisory Field Buddy</h1>
+      <p>A web version of the Streamlit prototype (Hackathon Demo)</p>
+    </header>
+
+    <section class="card upload-section">
+      <h2>1️⃣ Upload Field / Leaf Photo</h2>
+      <input type="file" id="imageInput" accept="image/*" />
+      <div id="imagePreview" class="image-preview"></div>
+    </section>
+
+    <section class="card">
+      <h2>2️⃣ Detection & Advisory</h2>
+      <div id="analysisResult" class="result-box">
+        <p>Upload an image to analyze crop health.</p>
+      </div>
+      <button id="generateAudio">🔊 Generate Advisory Audio</button>
+    </section>
+
+    <section class="card">
+      <h2>3️⃣ Location & Local Context (India)</h2>
+      <div class="map-wrapper">
+        <label>Choose City:
+          <select id="citySelect">
+            <option value="12.9716,77.5946">Bengaluru</option>
+            <option value="28.6139,77.2090">New Delhi</option>
+            <option value="19.0760,72.8777">Mumbai</option>
+            <option value="13.0827,80.2707">Chennai</option>
+            <option value="17.3850,78.4867">Hyderabad</option>
+            <option value="22.5726,88.3639">Kolkata</option>
+            <option value="23.0225,72.5714">Ahmedabad</option>
+            <option value="26.9124,75.7873">Jaipur</option>
+            <option value="11.0168,76.9558">Coimbatore</option>
+            <option value="9.9312,76.2673">Kochi</option>
+          </select>
+        </label>
+        <button id="showMap">Show Map</button>
+      </div>
+      <div id="map" class="map"></div>
+    </section>
+
+    <section class="card">
+      <h2>4️⃣ Weather & Market Prices (India)</h2>
+      <div id="weatherBox"></div>
+      <div id="marketBox"></div>
+      <button id="fetchData">Fetch Local Info</button>
+    </section>
+
+    <section class="card">
+      <h2>5️⃣ Export Report</h2>
+      <button id="exportJSON">Export Report JSON</button>
+      <pre id="jsonOutput"></pre>
+    </section>
+
+    <footer>
+      <p>Prototype by Hackathon Team — Replace mock detectors with real ML models / APIs.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
